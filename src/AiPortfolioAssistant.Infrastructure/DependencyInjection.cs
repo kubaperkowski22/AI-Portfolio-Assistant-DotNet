@@ -1,4 +1,5 @@
-﻿using AiPortfolioAssistant.Infrastructure.Persistence;
+﻿using AiPortfolioAssistant.Infrastructure.Options;
+using AiPortfolioAssistant.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +25,12 @@ public static class DependencyInjection
             options.UseNpgsql(
                 connectionString,
                 npgsqlOptions => npgsqlOptions.UseVector()));
+
+        services.AddOptions<OpenAiOptions>()
+            .Bind(configuration.GetRequiredSection(
+                OpenAiOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
 
         return services;
     }
