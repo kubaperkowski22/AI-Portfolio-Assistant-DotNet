@@ -3,6 +3,7 @@ using AiPortfolioAssistant.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace AiPortfolioAssistant.Infrastructure;
 
@@ -12,19 +13,22 @@ public static class DependencyInjection
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        var connectionString =
-            configuration.GetConnectionString("DefaultConnection");
+        services.AddOptions<DatabaseOptions>()
+            .BindConfiguration(DatabaseOptions.SectionName)
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
 
-        if (string.IsNullOrWhiteSpace(connectionString))
-        {
-            throw new InvalidOperationException(
-                "Connection string 'DefaultConnection' is not configured.");
-        }
+        services.AddDbContext<AppDbContext>(
+            (serviceProvider, options) =>
+            {
+                var databaseOptions = serviceProvider
+                    .GetRequiredService<IOptions<DatabaseOptions>>()
+                    .Value;
 
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseNpgsql(
-                connectionString,
-                npgsqlOptions => npgsqlOptions.UseVector()));
+                options.UseNpgsql(
+                    databaseOptions.DefaultConnection,
+                    npgsqlOptions => npgsqlOptions.UseVector());
+            });
 
         services.AddOptions<OpenAiOptions>()
             .Bind(configuration.GetRequiredSection(
