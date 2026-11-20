@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AiPortfolioAssistant.Api/AiPortfolioAssistant.Api.csproj" />
+    <Project Path="src/AiPortfolioAssistant.Application/AiPortfolioAssistant.Application.csproj" />
+    <Project Path="src/AiPortfolioAssistant.Domain/AiPortfolioAssistant.Domain.csproj" />
+    <Project Path="src/AiPortfolioAssistant.Infrastructure/AiPortfolioAssistant.Infrastructure.csproj" />
+    <Project Path="src/AiPortfolioAssistant.Ingestion/AiPortfolioAssistant.Ingestion.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AiPortfolioAssistant.IntegrationTests/AiPortfolioAssistant.IntegrationTests.csproj" />
+    <Project Path="tests/AiPortfolioAssistant.UnitTests/AiPortfolioAssistant.UnitTests.csproj" />
+  </Folder>
+</Solution>
