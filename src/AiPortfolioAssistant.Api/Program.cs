@@ -1,3 +1,5 @@
+using AiPortfolioAssistant.Infrastructure;
+using AiPortfolioAssistant.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,8 +7,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Register services.
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddHealthChecks();
 builder.Services.AddProblemDetails();
+
+builder.Services.AddInfrastructure(builder.Configuration);
+
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<AppDbContext>(
+        name: "postgresql",
+        tags: ["ready"]);
 
 var app = builder.Build();
 
@@ -25,6 +33,11 @@ app.MapControllers();
 app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
     Predicate = _ => false
+});
+
+app.MapHealthChecks("/health/ready", new HealthCheckOptions
+{
+    Predicate = check => check.Tags.Contains("ready")
 });
 
 app.Run();
