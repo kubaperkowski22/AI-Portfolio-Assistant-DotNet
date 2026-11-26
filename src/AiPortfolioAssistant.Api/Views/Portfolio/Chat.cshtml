@@ -1,0 +1,137 @@
+@model PortfolioPageModel
+@{
+    var content = Model.Content;
+    var currentLang = Model.Language;
+    var activePage = Model.ActivePage;
+}
+
+<section class="chat-page">
+<p class="chat-disclaimer">@(currentLang == "pl" ? "Asystent .NET jest w trakcie implementacji." : "The .NET assistant is under development.")</p>
+
+    <header class="chat-hero">
+        <div class="chat-hero-badge">
+            <span aria-hidden="true">✦</span>
+            AI Portfolio Assistant
+        </div>
+
+        <h1>
+            @(currentLang == "pl" ? "\n                Zapytaj AI o Jakuba\n            " : "\n                Ask AI about Jakub\n            ")
+        </h1>
+
+        <p class="chat-hero-description">
+            @(currentLang == "pl" ? "\n                Zapytaj o doświadczenie, projekty, technologie\n                lub pracę magisterską. Odpowiedzi są generowane\n                na podstawie publicznych źródeł portfolio.\n            " : "\n                Ask about experience, projects, technologies,\n                or Jakub's master's thesis. Answers are grounded\n                in public portfolio sources.\n            ")
+        </p>
+    </header>
+
+    <div
+        id="chat-app"
+        class="chat-app"
+        data-language="@(currentLang)"
+    >
+        <section
+            class="chat-panel"
+            aria-label="@(currentLang == "pl" ? "Rozmowa z AI" : "AI conversation")"
+        >
+            <div
+                id="chat-messages"
+                class="chat-messages"
+                aria-live="polite"
+            >
+                <div class="chat-row chat-row-assistant">
+                    <div class="chat-avatar" aria-hidden="true">
+                        AI
+                    </div>
+
+                    <div class="chat-message chat-message-assistant">
+                        @(currentLang == "pl" ? "\nCześć! Mogę odpowiedzieć na pytania dotyczące doświadczenia, projektów i umiejętności Jakuba.\n                        " : "\nHi! I can answer questions about Jakub's experience, projects, and skills.\n                        ")
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-suggestions">
+                <p class="chat-suggestions-label">
+                    @(currentLang == "pl" ? "\n                        Przykładowe pytania\n                    " : "\n                        Example questions\n                    ")
+                </p>
+
+                <div class="chat-suggestion-list">
+                    <button
+                        type="button"
+                        class="chat-suggestion" disabled
+                        data-question-pl="Jakie doświadczenie Jakub ma z LLM i API?"
+                        data-question-en="What experience does Jakub have with LLMs and APIs?"
+                    >
+                        @(currentLang == "pl" ? "\n                            LLM i API\n                        " : "\n                            LLMs and APIs\n                        ")
+                    </button>
+
+                    <button
+                        type="button"
+                        class="chat-suggestion" disabled
+                        data-question-pl="Jakie doświadczenie zawodowe ma Jakub?"
+                        data-question-en="What professional experience does Jakub have?"
+                    >
+                        @(currentLang == "pl" ? "\n                            Doświadczenie\n                        " : "\n                            Experience\n                        ")
+                    </button>
+
+                    <button
+                        type="button"
+                        class="chat-suggestion" disabled
+                        data-question-pl="Na czym polegała praca magisterska Jakuba?"
+                        data-question-en="What was Jakub's master's thesis about?"
+                    >
+                        @(currentLang == "pl" ? "\n                            Praca magisterska\n                        " : "\n                            Master's thesis\n                        ")
+                    </button>
+                </div>
+            </div>
+
+            <form
+                id="chat-form"
+                class="chat-form"
+            >
+                <label
+                    for="chat-input"
+                    class="sr-only"
+                >
+                    @(currentLang == "pl" ? "\n                        Twoje pytanie\n                    " : "\n                        Your question\n                    ")
+                </label>
+
+                <div class="chat-input-wrapper">
+                    <textarea
+                        id="chat-input" disabled
+                        name="message"
+                        rows="1"
+                        maxlength="2000"
+                        required
+                        placeholder="@(currentLang == "pl" ? "Zapytaj o doświadczenie, projekt lub technologię..." : "Ask about experience, a project, or technology...")"
+                    ></textarea>
+
+                    <button
+                        id="chat-submit" disabled
+                        class="chat-submit"
+                        type="submit"
+                        aria-label="@(currentLang == "pl" ? "Wyślij wiadomość" : "Send message")"
+                    >
+                        <span>
+                            @(currentLang == "pl" ? "\n                                Wyślij\n                            " : "\n                                Send\n                            ")
+                        </span>
+
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+
+                <p class="chat-disclaimer">
+                    @(currentLang == "pl" ? "\n                        AI może popełniać błędy. Odpowiedzi są ograniczone\n                        do publicznych informacji zawartych w portfolio.\n                    " : "\n                        AI may make mistakes. Answers are limited to\n                        public information available in the portfolio.\n                    ")
+                </p>
+            </form>
+        </section>
+    </div>
+
+</section>
+
+@section Scripts {
+
+<script
+    src="@("/static/js/chat.js")"
+    defer
+></script>
+
+}

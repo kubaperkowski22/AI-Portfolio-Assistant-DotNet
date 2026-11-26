@@ -1,0 +1,36 @@
+@model PortfolioPageModel
+@{
+    var content = Model.Content;
+    var currentLang = Model.Language;
+    var activePage = Model.ActivePage;
+}
+
+
+    <div class="contact-container">
+        <div class="contact-card">
+            <h1 class="contact-name">@(content.ContactPage.Name)</h1>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <i data-lucide="map-pin"></i>
+                    <span>@(content.ContactPage.Location)</span>
+                </div>
+                
+                <div class="contact-item">
+                    <i data-lucide="mail"></i>
+                    <a href="mailto:@(content.ContactPage.Email)">@(content.ContactPage.Email)</a>
+                </div>
+                
+                <div class="contact-item">
+                    <i data-lucide="phone"></i>
+                    <a href="tel:@(content.ContactPage.Phone)">@(content.ContactPage.Phone)</a>
+                </div>
+                
+                <div class="contact-item">
+                    <i data-lucide="globe"></i>
+                    <a href="@(content.ContactPage.LinkedinUrl)" target="_blank" rel="noopener noreferrer">@(content.ContactPage.LinkedinText)</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    

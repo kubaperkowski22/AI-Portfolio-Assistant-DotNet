@@ -11,7 +11,8 @@ with ASP.NET Core and Retrieval-Augmented Generation (RAG).
 - Entity Framework Core
 - PostgreSQL + pgvector
 - OpenAI API
-- HTML, CSS, JavaScript
+- ASP.NET Core MVC / Razor Views
+- HTML, CSS, Vanilla JavaScript
 - xUnit
 - Docker
 - GitHub Actions
@@ -43,3 +44,16 @@ No development database or OpenAI API key is required.
 GitHub Actions automatically builds the solution and
 runs unit and integration tests on pushes and pull
 requests targeting the main branch.
+
+## Frontend
+
+The original portfolio frontend has been migrated
+from Jinja2 to ASP.NET Core MVC with Razor Views.
+
+The existing HTML, CSS and vanilla JavaScript have
+been preserved, including bilingual navigation
+and project detail pages.
+
+Portfolio content is loaded from strongly typed
+JSON models. The frontend and API are hosted by
+the same ASP.NET Core application.

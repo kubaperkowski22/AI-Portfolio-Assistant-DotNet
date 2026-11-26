@@ -1,3 +1,4 @@
+using AiPortfolioAssistant.Api.Services;
 using AiPortfolioAssistant.Application;
 using AiPortfolioAssistant.Infrastructure;
 using AiPortfolioAssistant.Infrastructure.Persistence;
@@ -6,9 +7,11 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 var builder = WebApplication.CreateBuilder(args);
 
 // Register services.
-builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
+
+builder.Services.AddSingleton<PortfolioContentService>();
 
 builder.Services.AddApplication(builder.Configuration);
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -29,6 +32,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
 
 app.MapControllers();
 

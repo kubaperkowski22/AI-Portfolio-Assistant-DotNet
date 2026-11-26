@@ -21,4 +21,11 @@
     <ProjectReference Include="..\AiPortfolioAssistant.Infrastructure\AiPortfolioAssistant.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+	<Content Update="Data/*.json">
+		<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	</Content>
+  </ItemGroup>
+	
 </Project>

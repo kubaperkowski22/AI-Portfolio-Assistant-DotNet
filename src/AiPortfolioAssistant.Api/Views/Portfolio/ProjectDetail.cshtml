@@ -1,0 +1,112 @@
+@model PortfolioPageModel
+@{
+    var content = Model.Content;
+    var currentLang = Model.Language;
+    var activePage = Model.ActivePage;
+    var page = content.ProjectsPage;
+    var project = Model.Project!;
+    var sections = Model.Sections!;
+}
+
+
+<article class="project-detail">
+
+    <a
+        href="@("/projekty" + "?lang=" + currentLang)"
+        class="project-detail__back"
+    >
+        <i data-lucide="arrow-left" aria-hidden="true"></i>
+        @(page.BackToProjects)
+    </a>
+
+    <header class="project-detail__header">
+
+        <div class="project-card__meta">
+            @if (project.Featured)
+{
+                <span class="project-badge project-badge--featured">
+                    @(page.Labels.Featured)
+                </span>
+            }
+
+            <span class="project-badge">
+                @(page.StatusLabels[project.Status])
+            </span>
+        </div>
+
+        <p class="project-card__type">
+            @(page.TypeLabels[project.Type])
+        </p>
+
+        <h1 class="project-detail__title">
+            @(project.Name)
+        </h1>
+
+        <p class="project-detail__summary">
+            @(project.Summary)
+        </p>
+
+        <div class="project-card__technologies">
+            @foreach (var technology in project.Technologies)
+{
+                <span class="technology-badge">
+                    @(technology)
+                </span>
+            }
+        </div>
+
+        <div class="project-detail__actions">
+            @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+{
+                <a
+                    href="@(project.GithubUrl)"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="@("/static/img/GitHub_Invertocat_White.svg")"
+                        class="project-link__icon"
+                        alt=""
+                        aria-hidden="true"
+                    >
+                    @(page.Labels.Github)
+                </a>
+            }
+        </div>
+
+    </header>
+
+    @if (project.Highlights.Length > 0)
+{
+        <section class="project-detail__highlights">
+            <h2>@(page.Labels.Highlights)</h2>
+
+            <ul>
+                @foreach (var highlight in project.Highlights)
+{
+                    <li>@(highlight)</li>
+                }
+            </ul>
+        </section>
+    }
+
+    <div class="project-detail__sections">
+
+        @foreach (var section in sections)
+{
+
+            <section
+                id="@(section.Id)"
+                class="project-detail__section"
+            >
+                <h2>@(section.Title)</h2>
+                <p>@(section.Text)</p>
+            </section>
+
+        }
+
+    </div>
+
+</article>
+

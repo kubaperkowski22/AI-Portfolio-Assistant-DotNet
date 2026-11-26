@@ -1,0 +1,109 @@
+@model PortfolioPageModel
+@{
+    var content = Model.Content;
+    var currentLang = Model.Language;
+    var activePage = Model.ActivePage;
+}
+
+
+        <section id="o-mnie" class="about-section">
+            <div class="section-header">
+                <h1 class="main-heading" style="margin-bottom: 0;">@(content.About.Title)</h1>
+                <button id="toggle-all-btn" class="toggle-btn">@(content.Nav.ToggleAll)</button>
+            </div>
+
+            <!-- podstawowe informacje -->
+            <details class="info-group" id="about">
+                <summary><h3>@(content.About.BasicInfoTitle)</h3></summary>
+                <div class="details-content">
+                    <p>@(content.About.BasicInfoDesc)</p>
+                </div>
+            </details>
+
+            <!-- doświadczenie -->
+            <details class="info-group" id="experience">
+                <summary><h3>@(content.About.ExperienceTitle)</h3></summary>
+                <div class="details-content">
+                    @foreach (var exp in content.About.Experience)
+{
+                    <div class="item-block">
+                        <h4 class="item-title">@(exp.Company) (@(exp.Dates))</h4>
+                        <ul class="item-list">
+                            @foreach (var task in exp.Tasks)
+{
+                            <li>@(task)</li>
+                            }
+                        </ul>
+                    </div>
+                    }
+                </div>
+            </details>
+
+            <!-- projekty -->
+            <details class="info-group" id="projects">
+                <summary><h3>@(content.About.ProjectsTitle)</h3></summary>
+                <div class="details-content">
+                    @foreach (var proj in content.About.Projects)
+{
+                    <div class="item-block">
+                        <h4 class="item-title">@(proj.Name)</h4>
+                        <p class="item-desc">@(proj.Description)</p>
+                    </div>
+                    }
+                </div>
+            </details>
+
+            <!-- wykształcenie -->
+            <details class="info-group" id="education">
+                <summary><h3>@(content.About.EducationTitle)</h3></summary>
+                <div class="details-content">
+                    @foreach (var edu in content.About.Education)
+{
+                    <div class="item-block">
+                        <h4 class="item-title">@(edu.Name)</h4>
+                        <p class="item-desc">@(edu.Description)</p>
+                    </div>
+                    }
+                </div>
+            </details>
+
+            <!-- skills -->
+            <details class="info-group" id="skills">
+                <summary><h3>@(content.About.SkillsTitle)</h3></summary>
+                <div class="details-content">
+                    <ul class="skills-grid">
+                        @foreach (var skill in content.About.SkillsList)
+{
+                        <li>@(skill)</li>
+                        }
+                    </ul>
+                </div>
+            </details>
+
+            <!-- języki -->
+            <details class="info-group">
+                <summary><h3>@(content.About.LanguagesTitle)</h3></summary>
+                <div class="details-content">
+                    @foreach (var lang in content.About.LanguagesList)
+{
+                    <div class="item-block">
+                        <li>@(lang)</li>
+                    </div>
+                    }
+                </div>
+            </details>
+        </section>
+
+        <div class="download-container">
+            <a href="@("/download_cv")" class="download-btn">
+                <span>@(content.CvButton)</span>
+                <i data-lucide="download"></i>
+            </a>
+        </div>
+    
+    
+@section Scripts {
+
+    <script src="@("/static/js/about.js")"></script>
+    
+}

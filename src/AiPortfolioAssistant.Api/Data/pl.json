@@ -1,0 +1,276 @@
+{
+  "lang": "pl",
+  "name_title": "Jakub Perkowski - Software Engineer",
+  "nav": {
+    "toggle_all": "Rozwiń / Zwiń wszystkie",
+    "about": "O mnie",
+    "projects": "Projekty",
+    "contact": "Kontakt"
+  },
+  "about": {
+    "title": "O mnie:",
+    "basic_info_title": "Podstawowe informacje",
+    "basic_info_desc": "Inżynier oprogramowania z ponad 2,5-letnim doświadczeniem w tworzeniu rozwiązań programistycznych z wykorzystaniem języka Python oraz ekosystemu .NET. Posiadam tytuł inżyniera oraz magistra informatyki ze specjalizacją w zakresie inżynierii oprogramowania. Łączę praktyki inżynierii oprogramowania z wiedzą z zakresu uczenia maszynowego i sieci neuronowych. Poszukuję możliwości tworzenia skalowalnego oprogramowania oraz rozwiązań wykorzystujących sztuczną inteligencję.",
+    "experience_title": "Doświadczenie",
+    "experience": [
+      {
+        "company": "PLUM Sp. z o.o.",
+        "dates": "2023 - 2026",
+        "tasks": [
+          "Projektowanie architektury i implementacja kluczowych modułów aplikacji do monitorowania sterowników z wykorzystaniem języka Python i .NET.",
+          "Projektowanie, tworzenie i implementacja nowych aplikacji programistycznych, zwiększających produktywność firmy.",
+          "Usprawnienie procesów wdrażania oprogramowania poprzez konfigurację potoków GitLab CI/CD.",
+          "Automatyzacja procesów przetwarzania danych, ograniczająca konieczność wykonywania pracy manualnej.",
+          "Rozwiązywanie krytycznych błędów produkcyjnych w starszych systemach.",
+          "Współpraca w zespole Scrum z wykorzystaniem Git do kontroli wersji oraz Jira do zarządzania zadaniami."
+        ]
+      }
+    ],
+    "projects_title": "Projekty",
+    "projects": [
+      {
+        "name": "AI Asystent Portfolio",
+        "description": "(Python, FastAPI, RAG, PostgreSQL, pgvector, OpenAI API) Dwujęzyczny chatbot RAG zintegrowany z tym portfolio. Wykorzystuje FastAPI, PostgreSQL/pgvector, embeddings i model językowy do odpowiadania na pytania na podstawie kontrolowanej bazy wiedzy. Obsługuje cytowania źródeł, abstention, krótki kontekst rozmowy, ewaluację retrievalu oraz podstawowe mechanizmy bezpieczeństwa."
+      },
+      {
+        "name": "Głębokie sieci neuronowe w analizie przeżycia",
+        "description": "(Python, PyTorch, PyCox, Scikit-Learn, Pandas, Matplotlib) Stworzenie autorskich modeli głębokich sieci neuronowych opartych na istniejących już modelach oraz porównanie ich skuteczności z klasycznymi metodami analizy przeżycia na 7 dużych zbiorach danych pacjentów onkologicznych (ponad 740 tyś. rekordów)."
+      },
+      {
+        "name": "DiagnoseMe",
+        "description": "(C#, WPF, LLM, OpenAI, API) Integracja API OpenAI z aplikacją desktopową w języku C# w celu zapewnienia wstępnej diagnostyki medycznej wspomaganej i rekomendacji dalszego postępowania przez sztuczną inteligencję, opartej na wstępnym opisie objawów użytkownika."
+      },
+      {
+        "name": "News Extractor (NLP)",
+        "description": "(Scikit-Learn, spaCy, Pandas, Matplotlib) Ekstrakcja informacji o wydarzeniach z artykułów informacyjnych (kto, co, gdzie, kiedy). Klasyfikacja typów wydarzeń do sześciu różnych kategorii. Zbiór treningowy zawierający ponad 2000 zdań, w tym kategorię NO_EVENT."
+      }
+    ],
+    "education_title": "Wykształcenie",
+    "education": [
+      {
+        "name": "Studia magisterskie, Informatyka, specjalizacja: Inżynieria Oprogramowania",
+        "description": "Politechnika Białostocka, Luty 2025 - Październik 2026 "
+      },
+      {
+        "name": "Studia inżynierskie, Informatyka",
+        "description": "Politechnika Białostocka, Październik 2021 - Luty 2025"
+      }
+    ],
+    "skills_title": "Umiejętności",
+    "skills_list": ["Python", "Machine Learning", "Deep Learning", "Neural Networks", "PyTorch", "TensorFlow", "LLMs", "Scikit-Learn", "NumPy", "Pandas", "SQL", "API Development (REST)", "C# (.NET)", "Git", "GitHub", "GitLab", "CI/CD Pipelines", "Databases", "Matplotlib", "C++", "C"],
+    "languages_title": "Języki",
+    "languages_list": ["Polski (ojczysty)", "Angielski (zaawansowany)"]
+  },
+  "cv_button": "Pobierz CV w formacie PDF",
+  "contact_page": {
+    "name": "Jakub Perkowski",
+    "location": "Białystok, Poland",
+    "email": "kubaperkowski22@gmail.com",
+    "phone": "+48 507 706 414",
+    "linkedin_url": "https://www.linkedin.com/in/jakub-perkowski-393a59244/",
+    "linkedin_text": "LinkedIn"
+  },
+  "projects_page": {
+    "title": "Projekty",
+    "subtitle": "Wybrane projekty z obszaru sztucznej inteligencji, machine learningu i tworzenia oprogramowania.",
+
+    "labels": {
+      "featured": "Wyróżniony",
+      "view_details": "Szczegóły",
+      "github": "GitHub",
+      "technologies": "Technologie",
+      "highlights": "Najważniejsze elementy"
+    },
+
+    "status_labels": {
+      "in_development": "W trakcie rozwoju",
+      "completed": "Ukończony"
+    },
+
+    "type_labels": {
+      "portfolio_project": "Projekt portfolio",
+      "masters_thesis": "Praca magisterska",
+      "engineering_thesis": "Praca inżynierska",
+      "academic_nlp_project": "Projekt akademicki - NLP"
+    },
+
+    "projects": [
+      {
+        "slug": "ai-portfolio-assistant",
+        "name": "AI Asystent Portfolio",
+        "type": "portfolio_project",
+        "status": "completed",
+        "featured": true,
+
+        "summary": "Dwujęzyczny asystent AI zintegrowany z portfolio, wykorzystujący RAG, semantic retrieval i zweryfikowane cytowania do odpowiadania na pytania o doświadczenie, projekty i umiejętności Jakuba.",
+
+        "technologies": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "pgvector",
+          "SQLAlchemy",
+          "Pydantic",
+          "OpenAI API",
+          "RAG",
+          "Embeddings",
+          "Jinja2",
+          "JavaScript",
+          "SSE",
+          "pytest",
+          "Docker"
+        ],
+
+        "highlights": [
+          "Dwujęzyczny pipeline RAG oparty na kontrolowanej bazie wiedzy",
+          "Semantic retrieval z embeddings, PostgreSQL i pgvector",
+          "Ustrukturyzowane odpowiedzi z walidowanymi cytowaniami i mechanizmem abstention",
+          "Krótki kontekst rozmowy i obsługa pytań follow-up",
+          "Ewaluacja retrievalu i tuning top-k na podstawie wyników",
+          "SSE, rate limiting, testy automatyczne i podstawowe zabezpieczenia aplikacji LLM"
+        ],
+
+        "github_url": "https://github.com/kubaperkowski22/jakub-perkowski-portfolio",
+        "live_url": null,
+
+        "details": {
+          "overview": "AI Portfolio Assistant to dwujęzyczny chatbot zintegrowany z portfolio, który odpowiada na pytania dotyczące mojego doświadczenia zawodowego, projektów, wykształcenia i umiejętności. Odpowiedzi są generowane na podstawie kontrolowanej bazy wiedzy i zawierają odwołania do źródeł znajdujących się w portfolio.",
+          "problem": "Klasyczne portfolio wymaga od użytkownika samodzielnego wyszukiwania informacji w wielu sekcjach strony lub w CV. Projekt rozwiązuje ten problem, umożliwiając zadawanie pytań w języku naturalnym, przy jednoczesnym ograniczeniu odpowiedzi modelu do zweryfikowanych, publicznych informacji o mnie.",
+          "approach": "System wykorzystuje Retrieval-Augmented Generation. Dwujęzyczna baza wiedzy w plikach Markdown jest walidowana i dzielona na fragmenty zgodnie ze strukturą dokumentów. Dla fragmentów generowane są embeddings, które są przechowywane wraz z treścią w PostgreSQL z rozszerzeniem pgvector. Pytanie użytkownika jest przekształcane do postaci wektorowej, a najbardziej zbliżone fragmenty są przekazywane do modelu językowego jako kontekst. Odpowiedź ma ustrukturyzowaną formę i przechodzi dodatkową walidację cytowań przed wyświetleniem użytkownikowi.",
+          "technical_details": "Backend został zbudowany w Pythonie z wykorzystaniem FastAPI, Pydantic i SQLAlchemy. Warstwa RAG wykorzystuje PostgreSQL, pgvector, embeddings oraz zewnętrzne API modelu językowego za abstrakcją providerów. Frontend wykorzystuje Jinja2, HTML, CSS i vanilla JavaScript. Chat obsługuje język polski i angielski, krótki kontekst rozmowy, pytania follow-up, cytowania źródeł, deep linki do wybranych sekcji portfolio oraz mechanizm abstention w przypadku niewystarczających danych. Komunikacja z interfejsem wykorzystuje również Server-Sent Events do przekazywania stanu przetwarzania i końcowej odpowiedzi. Aplikacja posiada limity długości wejścia, rate limiting, walidację cytowań, podstawowe zabezpieczenia przed prompt injection oraz automatyczne testy. PostgreSQL z pgvector jest obecnie uruchamiany w Dockerze.",
+          "evaluation": "Retrieval został oceniony na ręcznie przygotowanym zestawie 12 pytań w języku polskim i angielskim. Uzyskano Document Hit@1 = 100%, Section Hit@1 = 83,3%, Section Hit@5 = 91,7%, Section Hit@8 = 100% oraz MRR = 0,873. Na podstawie wyników liczba fragmentów przekazywanych do generowania została zwiększona z top_k=5 do top_k=8. Sprawdzano również pytania bez odpowiedzi w bazie wiedzy, poprawność abstention, zachowanie cytowań oraz odporność na podstawowe próby prompt injection. Zestaw ma charakter developerski i nie jest traktowany jako rozbudowany benchmark produkcyjny.",
+          "results": "Projekt został ukończony i wdrożony publicznie jako działająca wersja v1. Aplikacja działa na Renderze, korzysta z zarządzanej bazy PostgreSQL z pgvector i udostępnia dwujęzyczny chatbot RAG z cytowaniami, obsługą follow-up questions, abstention oraz Server-Sent Events. Projekt posiada testy automatyczne i pipeline CI oparty na GitHub Actions.",
+          "lessons": "Projekt pozwolił mi przejść przez cały proces budowy aplikacji RAG: od projektowania źródeł wiedzy i chunkingu, przez embeddings, wyszukiwanie wektorowe i integrację LLM, aż po ewaluację, cytowania, abstention, bezpieczeństwo, testy i interfejs użytkownika. Ważnym wnioskiem było podejmowanie decyzji na podstawie pomiarów zamiast arbitralnych parametrów — przykładem było dobranie top_k na podstawie wyników ewaluacji oraz rezygnacja z prostego progu similarity, gdy wyniki dla pytań odpowiedzialnych i nieodpowiedzialnych nakładały się na siebie."
+        }
+      },
+
+      {
+        "slug": "survival-analysis",
+        "name": "Głębokie sieci neuronowe w analizie przeżycia",
+        "type": "masters_thesis",
+        "status": "completed",
+        "featured": true,
+
+        "summary": "Projekt badawczy dotyczący wykorzystania głębokich sieci neuronowych w analizie przeżycia. Zaimplementowałem modele DeepSurv i DeepHit, a następnie opracowałem ich własne warianty rozszerzone o moduł pozwalający analizować znaczenie cech wejściowych.",
+
+        "technologies": [
+          "Python",
+          "PyTorch",
+          "PyCox",
+          "pandas",
+          "scikit-learn"
+        ],
+
+        "highlights": [
+          "4 analizowane architektury sieci neuronowych",
+          "7 onkologicznych zbiorów danych",
+          "Od około 21 000 do 741 000 rekordów",
+          "10 treningów każdego modelu na każdym zbiorze",
+          "Ewaluacja z użyciem C-index oraz Integrated Brier Score"
+        ],
+
+        "github_url": "https://github.com/kubaperkowski22/DL_SurvivalAnalysis",
+        "live_url": null,
+
+        "details": {
+          "overview": "Praca magisterska poświęcona zastosowaniu głębokich sieci neuronowych w analizie przeżycia na danych onkologicznych.",
+          "problem": "Jednym z problemów głębokich sieci neuronowych jest ich charakter czarnej skrzynki. Celem projektu było stworzenie mechanizmu pozwalającego po predykcji określić, które cechy wejściowe miały największe znaczenie dla modelu, oraz sprawdzić, czy dodanie tego mechanizmu wpływa na jakość predykcji.",
+          "approach": "Najpierw zaimplementowałem modele DeepSurv i DeepHit. Następnie stworzyłem własne warianty obu architektur wyposażone w moduł attention służący do wyznaczania względnej ważności cech wejściowych.",
+          "technical_details": "Dane były przygotowywane między innymi poprzez obsługę brakujących wartości, kodowanie zmiennych kategorycznych, one-hot encoding, standaryzację oraz podział na zbiory treningowe, walidacyjne i testowe. Badania przeprowadzono na siedmiu zbiorach danych onkologicznych.",
+          "evaluation": "Każdy z czterech modeli był trenowany 10 razy na każdym z siedmiu zbiorów danych. Jakość porównywano przy użyciu C-index oraz Integrated Brier Score, analizując zarówno średnie wyniki, jak i ich zmienność.",
+          "results": "Dodany moduł umożliwił analizę względnej ważności cech i zmniejszenie problemu braku interpretowalności sieci. Jego wpływ na wyniki predykcyjne nie był jednak jednakowy dla wszystkich zbiorów - w części eksperymentów wyniki się poprawiały, a w innych pozostawały podobne lub pogarszały się.",
+          "lessons": "Projekt pozwolił mi zdobyć praktyczne doświadczenie w projektowaniu eksperymentów ML, głębokim uczeniu, analizie przeżycia, interpretowalności modeli, przygotowaniu dużych zbiorów danych oraz porównywaniu modeli przy użyciu odpowiednich metryk."
+        }
+      },
+
+      {
+        "slug": "diagnose-me",
+        "name": "DiagnoseMe",
+        "type": "engineering_thesis",
+        "status": "completed",
+        "featured": true,
+
+        "summary": "Desktopowa aplikacja będąca prototypem systemu do wstępnej oceny objawów i rekomendacji dalszego postępowania. Łączyła strukturyzowany wywiad z użytkownikiem z generowaniem odpowiedzi przy użyciu OpenAI API.",
+
+        "technologies": [
+          "C#",
+          ".NET 8",
+          "WPF",
+          "OpenAI API",
+          "Entity Framework Core",
+          "Azure SQL"
+        ],
+
+        "highlights": [
+          "Strukturyzowany wybór objawów i dodatkowych pytań",
+          "Dynamiczne budowanie prompta na podstawie danych użytkownika",
+          "Integracja z modelem językowym przez API",
+          "Zapisywanie danych aplikacji w bazie Azure SQL",
+          "Wyraźne zastrzeżenie, że wynik nie zastępuje konsultacji lekarskiej"
+        ],
+
+        "github_url": "https://github.com/kubaperkowski22/DiagnoseMe",
+        "live_url": null,
+
+        "details": {
+          "overview": "Projekt pracy inżynierskiej będący desktopowym prototypem aplikacji wspierającej użytkownika we wstępnej ocenie objawów i wyborze dalszego postępowania.",
+          "problem": "Celem było sprawdzenie, w jaki sposób model językowy może zostać wykorzystany jako element większej aplikacji, w której wejście użytkownika jest wcześniej porządkowane i wzbogacane o dodatkowy kontekst.",
+          "approach": "Użytkownik wybierał objawy z przygotowanej listy, a aplikacja zadawała dodatkowe pytania zależne od wybranych symptomów. Zebrane informacje były następnie przekształcane w odpowiednio przygotowany prompt wysyłany do API modelu językowego.",
+          "technical_details": "Aplikacja została zbudowana w C# jako aplikacja WPF. Dane aplikacyjne były przechowywane w bazie Azure SQL. Poza głównym procesem diagnozy projekt zawierał również dodatkowe funkcje aplikacyjne, takie jak obsługa użytkowników, historia danych i wizyt.",
+          "evaluation": "Projekt skupiał się przede wszystkim na integracji modelu językowego z aplikacją i zaprojektowaniu przepływu danych, a nie na budowie własnego modelu medycznego lub przeprowadzeniu klinicznej ewaluacji diagnostycznej.",
+          "results": "Powstał działający prototyp łączący klasyczną aplikację desktopową, bazę danych i zewnętrzne API LLM. Generowana odpowiedź była prezentowana wraz z komunikatem informującym, że nie stanowi prawdziwej porady lekarskiej i nie zastępuje konsultacji z lekarzem.",
+          "lessons": "Projekt dał mi doświadczenie w integracji API LLM z większą aplikacją, budowaniu promptów na podstawie danych użytkownika, projektowaniu przepływu informacji oraz łączeniu warstwy aplikacyjnej z bazą danych."
+        }
+      },
+
+      {
+        "slug": "news-extractor",
+        "name": "News Extractor",
+        "type": "academic_nlp_project",
+        "status": "completed",
+        "featured": false,
+
+        "summary": "Samodzielnie wykonany projekt akademicki z zakresu NLP służący do klasyfikowania zdarzeń w polskich tekstach oraz ekstrakcji informacji o uczestnikach i szczegółach zdarzenia.",
+
+        "technologies": [
+          "Python",
+          "scikit-learn",
+          "spaCy",
+          "TF-IDF"
+        ],
+
+        "highlights": [
+          "Porównanie SVM, Naive Bayes i Random Forest",
+          "Własny zbiór danych przygotowany przy wsparciu Gemini",
+          "302 przykłady w zbiorze testowym",
+          "Ewaluacja z wykorzystaniem macierzy pomyłek",
+          "Najmniej błędów uzyskał Naive Bayes: 24 z 302 przykładów"
+        ],
+
+        "github_url": "https://github.com/kubaperkowski22/News-extractor---NLP",
+        "live_url": null,
+
+        "details": {
+          "overview": "Projekt wykonany samodzielnie w ramach przedmiotu Przetwarzanie Języka Naturalnego. System klasyfikował typ zdarzenia opisanego w tekście i próbował wydobyć informacje takie jak uczestnicy oraz szczegóły wydarzenia.",
+          "problem": "Celem było połączenie klasycznej klasyfikacji tekstu z regułową analizą języka naturalnego oraz porównanie kilku popularnych algorytmów klasyfikacyjnych.",
+          "approach": "Tekst reprezentowany był przy użyciu TF-IDF, a następnie klasyfikowany przez SVM, Naive Bayes lub Random Forest. spaCy było wykorzystywane do dalszej analizy języka polskiego, między innymi tokenizacji, lematyzacji i analizy zależności składniowych.",
+          "technical_details": "Zbiór danych został przygotowany samodzielnie przy wsparciu Gemini. Po klasyfikacji zdarzenia część oparta na spaCy analizowała strukturę zdania w celu wydobycia informacji związanych z wydarzeniem.",
+          "evaluation": "Modele porównywano na tym samym zbiorze testowym zawierającym 302 rekordy. Analizowane były między innymi macierze pomyłek i liczba błędnie sklasyfikowanych przykładów.",
+          "results": "Naive Bayes błędnie sklasyfikował 24 z 302 przykładów, SVM 29, a Random Forest 46. Na tym zbiorze najlepszy rezultat uzyskał więc Naive Bayes.",
+          "lessons": "Projekt pozwolił mi przećwiczyć klasyczne podejścia NLP, reprezentację TF-IDF, porównywanie kilku klasyfikatorów oraz pracę z biblioteką spaCy. Pokazał również ograniczenia wynikające z korzystania z niewielkiego, samodzielnie przygotowanego zbioru danych."
+        }
+      }
+    ],
+
+    "back_to_projects": "Wróć do projektów",
+    "detail_labels": {
+      "overview": "Przegląd projektu",
+      "problem": "Problem",
+      "approach": "Podejście",
+      "technical_details": "Szczegóły techniczne",
+      "evaluation": "Ewaluacja",
+      "results": "Wyniki",
+      "lessons": "Czego się nauczyłem"
+    }
+  }
+}

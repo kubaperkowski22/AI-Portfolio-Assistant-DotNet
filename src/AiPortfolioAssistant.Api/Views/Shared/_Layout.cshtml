@@ -1,0 +1,124 @@
+@model PortfolioPageModel
+@{
+    var content = Model.Content;
+    var currentLang = Model.Language;
+    var activePage = Model.ActivePage;
+}
+<!DOCTYPE html>
+<html lang="@(currentLang)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        @Model.Title
+    </title>
+
+    <link rel="stylesheet"
+          href="@("/static/css/style.css")">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@@7.2.3/css/flag-icons.min.css"/>
+</head>
+
+<body>
+
+    <header class="top-bar">
+
+        <div class="brand">
+            @(content.NameTitle)
+        </div>
+
+        <nav
+            id="main-navigation"
+            class="nav-menu"
+            aria-label="@(currentLang == "pl" ? "Nawigacja główna" : "Main navigation")"
+        >
+            <a
+                href="@("/chat")?lang=@(currentLang)"
+                class="nav-ai-link @(activePage == "chat" ? "active" : "")"
+            >
+                <span class="nav-ai-icon" aria-hidden="true">✦</span>
+
+                @(currentLang == "pl" ? "\n                    Zapytaj moje AI\n                " : "\n                    Ask my AI\n                ")
+            </a>
+
+            <a
+                href="@("/o-mnie")?lang=@(currentLang)"
+                class="nav-item@(activePage == "about" ? " active" : "")"
+                aria-current="@(activePage == "about" ? "page" : null)"
+            >
+                @(content.Nav.About)
+            </a>
+
+            <span class="separator" aria-hidden="true">|</span>
+
+            <a
+                href="@("/projekty")?lang=@(currentLang)"
+                class="nav-item@(activePage == "projects" ? " active" : "")"
+                aria-current="@(activePage == "projects" ? "page" : null)"
+            >
+                @(content.Nav.Projects)
+            </a>
+
+            <span class="separator" aria-hidden="true">|</span>
+
+            <a
+                href="@("/kontakt")?lang=@(currentLang)"
+                class="nav-item@(activePage == "contact" ? " active" : "")"
+                aria-current="@(activePage == "contact" ? "page" : null)"
+            >
+                @(content.Nav.Contact)
+            </a>
+        </nav>
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                class="menu-toggle"
+                aria-controls="main-navigation"
+                aria-expanded="false"
+            >
+                <i data-lucide="menu" aria-hidden="true"></i>
+                <span>Menu</span>
+            </button>
+
+            <div class="lang-switcher">
+                @if (currentLang == "pl")
+{
+                    <a
+                        href="@($"{Context.Request.PathBase}{Context.Request.Path}?lang=en")"
+                        class="lang-icon"
+                        title="Switch to English"
+                        aria-label="Switch to English"
+                    >
+                        <span class="fi fi-gb" aria-hidden="true"></span>
+                    </a>
+                }
+else
+{
+                    <a
+                        href="@($"{Context.Request.PathBase}{Context.Request.Path}?lang=pl")"
+                        class="lang-icon"
+                        title="Przełącz na polski"
+                        aria-label="Przełącz na polski"
+                    >
+                        <span class="fi fi-pl" aria-hidden="true"></span>
+                    </a>
+                }
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="main-content @Model.MainClass">
+        @RenderBody()
+    </main>
+    
+    <script src="https://unpkg.com/lucide@@latest"></script>
+    <script src="@("/static/js/common.js")"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

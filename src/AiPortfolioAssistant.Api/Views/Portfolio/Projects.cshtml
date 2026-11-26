@@ -1,0 +1,107 @@
+@model PortfolioPageModel
+@{
+    var content = Model.Content;
+    var currentLang = Model.Language;
+    var activePage = Model.ActivePage;
+    var page = content.ProjectsPage;
+}
+
+
+
+
+<section class="projects-page">
+
+    <div class="projects-intro">
+        <h1 class="main-heading">@(page.Title)</h1>
+        <p>@(page.Subtitle)</p>
+    </div>
+
+    <div class="projects-grid">
+
+        @foreach (var project in page.Projects)
+{
+
+        <article
+            class="project-card@(ReferenceEquals(project, page.Projects[0]) && project.Featured ? " project-card--hero" : "")"
+        >
+
+            <div class="project-card__meta">
+                @if (project.Featured)
+{
+                    <span class="project-badge project-badge--featured">
+                        @(page.Labels.Featured)
+                    </span>
+                }
+
+                <span class="project-badge">
+                    @(page.StatusLabels[project.Status])
+                </span>
+            </div>
+
+            <p class="project-card__type">
+                @(page.TypeLabels[project.Type])
+            </p>
+
+            <h2 class="project-card__title">
+                @(project.Name)
+            </h2>
+
+            <p class="project-card__summary">
+                @(project.Summary)
+            </p>
+
+            <div class="project-card__technologies">
+                @foreach (var technology in project.Technologies)
+{
+                    <span class="technology-badge">
+                        @(technology)
+                    </span>
+                }
+            </div>
+
+            <div class="project-card__highlights">
+                <h3>@(page.Labels.Highlights)</h3>
+
+                <ul>
+                    @foreach (var highlight in project.Highlights)
+{
+                        <li>@(highlight)</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="project-card__actions">
+                @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+{
+                    <a
+                        href="@(Url.Action("ProjectDetail", "Portfolio", new { slug = project.Slug, lang = currentLang }))"
+                        class="project-link project-link--primary"
+                    >
+                        <i data-lucide="arrow-right" aria-hidden="true"></i>
+                        @(page.Labels.ViewDetails)
+                    </a>
+                    <a
+                        href="@(project.GithubUrl)"
+                        class="project-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <img
+                            src="@("/static/img/GitHub_Invertocat_White.svg")"
+                            class="project-link__icon"
+                            alt=""
+                            aria-hidden="true"
+                        >
+                        @(page.Labels.Github)
+                    </a>
+                }
+            </div>
+
+        </article>
+
+        }
+
+    </div>
+
+</section>
+
