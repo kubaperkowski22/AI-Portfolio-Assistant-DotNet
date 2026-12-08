@@ -1,4 +1,6 @@
-﻿using AiPortfolioAssistant.Application.Options;
+﻿using AiPortfolioAssistant.Application.Abstractions.KnowledgeBase;
+using AiPortfolioAssistant.Application.KnowledgeBase;
+using AiPortfolioAssistant.Application.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,6 +17,8 @@ public static class DependencyInjection
                 RagOptions.SectionName))
             .ValidateDataAnnotations()
             .ValidateOnStart();
+
+        services.AddSingleton<IKnowledgeDocumentChunker, MarkdownDocumentChunker>();
 
         return services;
     }
