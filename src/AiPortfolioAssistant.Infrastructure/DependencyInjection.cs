@@ -4,6 +4,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using AiPortfolioAssistant.Application.Abstractions.KnowledgeBase;
+using AiPortfolioAssistant.Infrastructure.KnowledgeBase;
 
 namespace AiPortfolioAssistant.Infrastructure;
 
@@ -35,6 +37,8 @@ public static class DependencyInjection
                 OpenAiOptions.SectionName))
             .ValidateDataAnnotations()
             .ValidateOnStart();
+
+        services.AddTransient<IKnowledgeDocumentLoader, MarkdownKnowledgeDocumentLoader>();
 
         return services;
     }

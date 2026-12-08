@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AiPortfolioAssistant.Application\AiPortfolioAssistant.Application.csproj" />
     <ProjectReference Include="..\..\src\AiPortfolioAssistant.Domain\AiPortfolioAssistant.Domain.csproj" />
+    <ProjectReference Include="..\..\src\AiPortfolioAssistant.Infrastructure\AiPortfolioAssistant.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
