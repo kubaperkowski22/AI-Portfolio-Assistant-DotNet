@@ -6,6 +6,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using AiPortfolioAssistant.Application.Abstractions.KnowledgeBase;
 using AiPortfolioAssistant.Infrastructure.KnowledgeBase;
+using AiPortfolioAssistant.Application.Abstractions.AI;
+using AiPortfolioAssistant.Infrastructure.AI;
 
 namespace AiPortfolioAssistant.Infrastructure;
 
@@ -39,6 +41,8 @@ public static class DependencyInjection
             .ValidateOnStart();
 
         services.AddTransient<IKnowledgeDocumentLoader, MarkdownKnowledgeDocumentLoader>();
+
+        services.AddSingleton<IEmbeddingService, OpenAiEmbeddingService>();
 
         return services;
     }

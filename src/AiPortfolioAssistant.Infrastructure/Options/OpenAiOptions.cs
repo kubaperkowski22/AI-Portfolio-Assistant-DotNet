@@ -6,6 +6,10 @@ public sealed class OpenAiOptions
 {
     public const string SectionName = "OpenAI";
 
+    // Optional at application startup.
+    // Required when an AI service is actually used.
+    public string? ApiKey { get; init; }
+
     [Required]
     public string ChatModel { get; init; } = string.Empty;
 
